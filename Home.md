@@ -27,12 +27,12 @@ Here we will provide additional instructions beyond those provided for [ClickHis
 
 (3) Create a chad environment with one the following commands. (You can change the name after the `-n` flag to something else):
 
-**Python 2.7:** `conda create -n chad python=2.7 scipy matplotlib ipython notebook qtconsole basemap netcdf4`<br>
-**Python 3.5:** `conda create -n chad python=3.5 scipy matplotlib ipython notebook qtconsole basemap netcdf4`<br>
+**Python 2.7:** `conda create -n chad python=2.7 scipy matplotlib ipython notebook qtconsole basemap lxml netcdf4`<br>
+**Python 3.5:** `conda create -n chad python=3.5 scipy matplotlib ipython notebook qtconsole basemap lxml netcdf4`<br>
 
 *This command is recommended instead if you have issues with matplotlib crashing:*
 
-**Python 2.7** `conda create -n clickhist python=2.7 scipy matplotlib=1.4.3 ipython notebook qtconsole basemap netcdf4=1.1.8`<br>
+**Python 2.7** `conda create -n clickhist python=2.7 scipy matplotlib=1.4.3 ipython notebook qtconsole basemap lxml netcdf4=1.1.8`<br>
 
 *(4) Activate the environment with (if you changed the name in (3), change it here too):*
 
