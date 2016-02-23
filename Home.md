@@ -3,8 +3,8 @@ All questions can be posted on GitHub as an issue or emailed to matt@matthewnizn
 CHAD_G5NR is funded by NASA grant NNX14AR75G, PI: Brian Mapes, University of Miami<br>
 We gratefully acknowledge this financial support.
 
-**Last Edited:** 2/11/2016<br>
-(Current as of Version 1.0.2)
+**Last Edited:** 2/22/2016<br>
+(Current as of Version 1.1.0)
 
 Before you get started, quickly check the system requirements to make sure you are running a supported Operating System. Then you can jump to the "Dive Right In" section for a fast start using the recommended installation method.
 
@@ -27,12 +27,12 @@ Here we will provide additional instructions beyond those provided for [ClickHis
 
 (3) Create a chad environment with one the following commands. (You can change the name after the `-n` flag to something else):
 
-**Python 2.7:** `conda create -n chad python=2.7 scipy matplotlib ipython notebook qtconsole basemap lxml netcdf4`<br>
-**Python 3.5:** `conda create -n chad python=3.5 scipy matplotlib ipython notebook qtconsole basemap lxml netcdf4`<br>
+**Python 2.7:** `conda create -n chad python=2.7 scipy matplotlib ipython notebook qtconsole pil basemap lxml netcdf4`<br>
+*Note: Support for Python 3.x suspended until a version of PIL is compatible with Python 3...*
 
-*This command is recommended instead if you have issues with matplotlib crashing:*
+This command is recommended instead if you have issues with matplotlib crashing:
 
-**Python 2.7** `conda create -n clickhist python=2.7 scipy matplotlib=1.4.3 ipython notebook qtconsole basemap lxml netcdf4=1.1.8`<br>
+**Python 2.7** `conda create -n clickhist python=2.7 scipy matplotlib=1.4.3 ipython notebook qtconsole pil basemap lxml netcdf4=1.1.8`<br>
 
 *(4) Activate the environment with (if you changed the name in (3), change it here too):*
 
@@ -48,15 +48,16 @@ See the ClickHist Wiki for information about creating a CHAD instance (really ju
 
 In addition to the above, CHAD also needs a functioning ClickHistDo (here in the file ClickHistDo_G5NR.py):
 
-ClickHistDo(lons, lats, times, startDatetime, bundle, caseNotebookFilename, **kwargs)
+ClickHistDo(lons, lats, times, startDatetime, bundles, bundleTags, caseNotebookFilenameTag, **kwargs)
 
 <b>lons</b>: an array containing the longitudes of the x and y data passed to ClickHist<br>
 <b>lats</b>: an array containing the latitudes of the x and y data passed to ClickHist<br>
 <b>times</b>: an array containing the times of the x and y data passed to ClickHist (as indicated in the notebooks, this should be converted from its default units to seconds for compatibility)<br>
 <b>startDatetime</b>: a python datetime object that is the reference point from which the
 values in <i>times</i> differ (e.g. if <i>startDatetime</i> is January 1, 2005 at 0:00, then datetime.datetime(2005,1,1,0,0,0), and the values in <i>times</i> should be 'seconds since Jan 1, 2005 0:00)<br>
-<b>bundle</b>: the filename with .xidv extension (but without path - this is taken care of in the code) of the template bundle that will be processed into any ClickHist output<br>
-<b>caseNotebookFilename</b>: the filename (without .ipynb extension) that the user's progress will be saved to<br>
+<b>bundles</b>: a list of filenames with .xidv extension (but without path - this is taken care of in the code) of the template bundles that will be processed into any ClickHist output<br>
+<b>bundleTags</b>: a list of short tags for the customized output bundles matching the <b>bundles</b> list
+<b>caseNotebookFilenameTags</b>: a tag that will be prepended to all Case Notebooks generated in this session<br>
 
 ### **kwargs (optional keyword arguments):
 
@@ -74,7 +75,7 @@ After a successful second click, CHAD should output:
 
 (1) an .xidv bundle in the .../CHAD_G5NR/Output/GeneratedBundles/ folder<br>
 (2) a .png file (ending in '_CH') with a snapshot of the CHAD in the .../CHAD_G5NR/Output/Images/ folder<br>
-(3) a new cell in the provided Case Notebook file with the snapshot from (2), the filename from (1), and other information
+(3) a new IDV Case Notebook file with the snapshot from (2), the filename from (1), calls to load the bundles, and other information
 (4) an .isl file for generating a movie, a still image, and a .zidv file in the .../CHAD_G5NR/Output/ImageScripts/ folder. The format for the filename is as follows:
 
 xVar_yVar_percentileXVar_percentileYVar_degE_degN_YYYYMMDD_HHMM.xidv
