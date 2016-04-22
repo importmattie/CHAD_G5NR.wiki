@@ -3,8 +3,8 @@ All questions can be posted on GitHub as an issue or emailed to matt@matthewnizn
 CHAD_G5NR is funded by NASA grant NNX14AR75G, PI: Brian Mapes, University of Miami<br>
 We gratefully acknowledge this financial support.
 
-**Last Edited:** 2/22/2016<br>
-(Current as of Version 1.1.0)
+**Last Edited:** 4/22/2016<br>
+(Current as of Version 1.1.4)
 
 Before you get started, quickly check the system requirements to make sure you are running a supported Operating System. Then you can jump to the "Dive Right In" section for a fast start using the recommended installation method.
 
@@ -25,7 +25,7 @@ Here we will provide additional instructions beyond those provided for [ClickHis
 
 (2.5) Download [IDV](http://www.unidata.ucar.edu/downloads/idv/nightly/index.jsp) (latest nightly build if you want .zidv functionality)<br>
 
-(3) Create a chad environment with one the following commands. (You can change the name after the `-n` flag to something else):
+(3) Create a CHAD environment with one the following commands. (You can change the name after the `-n` flag to something else):
 
 **Python 2.7:** `conda create -n chad python=2.7 scipy matplotlib ipython notebook qtconsole pil basemap lxml netcdf4`<br>
 *Note: Support for Python 3.x suspended until a version of PIL is compatible with Python 3...*
@@ -66,6 +66,10 @@ values in <i>times</i> differ (e.g. if <i>startDatetime</i> is January 1, 2005 a
 <b>lonOffset</b> and <b>latOffset</b>: The distance, in degrees, from the center of the display window in IDV to any edge in the horizontal (longitude) or vertical (latitude) (e.g. lonOffset = 5.0 means the distance from screen bottom to top is 10 degrees)
 
 <b>dtFromCenter</b>: The amount of time that precedes and follows the central time in the time controls (e.g. 2 hours means that the loop will start 2 hours before the event and end 2 hours afterwards)
+
+<b>imageVar</b>: A list (even if only length 1) of the different images to be cropped and downloaded from the online G5NR repository
+
+<b>openTab</b>: A boolean stating whether or not the full images requested in the imageVar list should be opened in new tabs of the browser currently hosting the Jupyter Notebook
 
 These two pieces are assembled in the final cell of the CHAD notebook. ClickHist.setDo() takes a ClickHistDo module and stores it so that when the time comes, those instructions can be executed.
 
