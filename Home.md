@@ -1,4 +1,4 @@
-All questions can be posted on GitHub as an issue or emailed to matt@matthewniznik.com
+All questions can be posted on GitHub as an issue or emailed to mattie.niznik@princeton.edu
 
 CHAD_G5NR is funded by NASA grant NNX14AR75G, PI: Brian Mapes, University of Miami<br>
 We gratefully acknowledge this financial support.
